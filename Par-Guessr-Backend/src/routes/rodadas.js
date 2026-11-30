@@ -41,6 +41,7 @@ router.get('/:id', asyncHandler(async (req, res) => {
     totalRodadas: jogo.totalRodadas,
     tempoLimiteSeg: r.tempo_limite_seg,
     tempoRestanteSeg: r.respondida_em ? 0 : tempoRestante(r),
+    penalidadeDica: jogo.penalidadeDica,
     dicasUsadas: dicas,
     dicasRestantes: jogo.totalDicas - dicas,
     respondida: !!r.respondida_em,
@@ -65,11 +66,17 @@ router.get('/:id', asyncHandler(async (req, res) => {
 router.get('/:id/imagem', asyncHandler(async (req, res) => {
   const r = await carregarRodada(pool, lerId(req.params.id), req.usuarioId);
   const [[l]] = await pool.query('SELECT imagem_url FROM `local` WHERE id = ?', [r.local_id]);
-  const [dicas] = await pool.query(
-    'SELECT quadrado_revelado FROM rodada_dica WHERE rodada_id = ? ORDER BY numero', [r.id]
-  );
+  let revelados;
+  if (r.respondida_em) {
+    revelados = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+  } else {
+    const [dicas] = await pool.query(
+      'SELECT quadrado_revelado FROM rodada_dica WHERE rodada_id = ? ORDER BY numero', [r.id]
+    );
+    revelados = dicas.map((d) => d.quadrado_revelado);
+  }
 
-  const buffer = await gerarImagemBorrada(l.imagem_url, dicas.map((d) => d.quadrado_revelado));
+  const buffer = await gerarImagemBorrada(l.imagem_url, revelados);
   res.set({ 'Content-Type': 'image/jpeg', 'Cache-Control': 'no-store' }).send(buffer);
 }));
 

@@ -9,7 +9,7 @@
 
     <p class="total">Pontuação final: <strong>{{ r.pontuacaoTotal }}</strong></p>
     @if (r.posicaoRanking !== null) {
-      <p>Você ficou na posição <strong>{{ r.posicaoRanking }}</strong> do ranking.</p>
+      <p>Você está na posição <strong>{{ r.posicaoRanking }}</strong> do ranking.</p>
     }
 
     <table>
@@ -18,7 +18,7 @@
         <tr>
           <th scope="col">Rodada</th>
           <th scope="col">Local</th>
-          <th scope="col">Proximidade</th>
+          <th scope="col">Distância</th>
           <th scope="col">Dicas</th>
           <th scope="col">Pontos</th>
         </tr>
@@ -28,7 +28,7 @@
           <tr>
             <td>{{ rodada.numero }}</td>
             <td>{{ rodada.nomeLocal }}</td>
-            <td>{{ rodada.proximidadePct }}%</td>
+            <td>{{ rodada.distanciaM !== null ? rodada.distanciaM + ' m' : '—' }}</td>
             <td>{{ rodada.dicasUsadas }}</td>
             <td>{{ rodada.pontos }}</td>
           </tr>

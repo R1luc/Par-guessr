@@ -12,7 +12,8 @@ export interface Partida {
 export interface ResumoRodada {
   numero: number;
   nomeLocal: string;
-  proximidadePct: number;
+  /** Distância do palpite até o local, em metros (null se não houve palpite) */
+  distanciaM: number | null;
   dicasUsadas: number;
   pontos: number;
 }
@@ -21,19 +22,14 @@ export interface ResumoPartida {
   partidaId: number;
   status: StatusPartida;
   pontuacaoTotal: number;
+  /** Posição do jogador no ranking (melhor pontuação); null se fora do top 100 */
   posicaoRanking: number | null;
   rodadas: ResumoRodada[];
 }
 
 export interface HistoricoItem {
   partidaId: number;
-  iniciadaEm: string;
-  qtdRodadas: number;
   pontuacaoTotal: number;
-  status: StatusPartida;
-}
-
-export interface Historico {
-  total: number;
-  itens: HistoricoItem[];
+  iniciadaEm: string;
+  finalizadaEm: string | null;
 }

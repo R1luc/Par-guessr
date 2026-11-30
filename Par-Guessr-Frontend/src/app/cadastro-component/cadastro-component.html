@@ -16,11 +16,11 @@
     @if (submitted && registerForm.invalid) {
       <small>Preencha os campos corretamente. A senha deve ter pelo menos 6 caracteres.</small>
     }
-    @if (errorMessage) {
-      <small>{{ errorMessage }}</small>
+    @if (errorMessage()) {
+      <small role="alert">{{ errorMessage() }}</small>
     }
 
-    <button type="submit">Cadastrar</button>
+    <button type="submit" [disabled]="enviando()">{{ enviando() ? 'Cadastrando...' : 'Cadastrar' }}</button>
   </form>
 
   <a routerLink="/login">Já tenho uma conta</a>

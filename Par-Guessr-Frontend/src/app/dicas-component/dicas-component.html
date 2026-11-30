@@ -1,15 +1,19 @@
 <section aria-label="Dicas">
   <p>Dicas usadas: {{ dicasUsadas() }} de {{ maxDicas() }}</p>
-  <p>Multiplicador de pontos: ×{{ multiplicadorAtual() }}</p>
+  @if (penalidade() > 0) {
+    <p>Desconto acumulado: −{{ descontoAcumulado() }} pontos</p>
+  }
   <button
     type="button"
     (click)="pedir.emit()"
-    [disabled]="desabilitado() || custoPct() === null"
+    [disabled]="desabilitado() || restantes() === 0"
   >
-    @if (custoPct() !== null) {
-      Pedir dica (−{{ custoPct() }}% dos pontos)
-    } @else {
+    @if (restantes() === 0) {
       Sem mais dicas
+    } @else if (penalidade() > 0) {
+      Pedir dica (−{{ penalidade() }} pontos)
+    } @else {
+      Pedir dica
     }
   </button>
 </section>

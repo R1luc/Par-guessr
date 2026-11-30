@@ -1,11 +1,22 @@
 @if (resultado(); as r) {
   <section aria-live="polite">
     <h2>{{ r.nomeLocal }}</h2>
-    <img class="original" [src]="r.imagemOriginalUrl" alt="Foto original de {{ r.nomeLocal }}" />
+    @if (r.imagemOriginalUrl) {
+      <img class="original" [src]="r.imagemOriginalUrl" alt="Foto original de {{ r.nomeLocal }}" />
+    }
+    @if (r.descricaoLocal) {
+      <p>{{ r.descricaoLocal }}</p>
+    }
 
-    <p>Proximidade: {{ r.proximidadePct }}%</p>
-    <p>Pontos pela proximidade: {{ r.pontosBase }}</p>
-    <p>Dicas usadas: {{ r.dicasUsadas }} (×{{ r.multiplicadorDicas }})</p>
+    @if (r.tempoEsgotado) {
+      <p><strong>Tempo esgotado!</strong></p>
+    }
+    @if (r.distanciaM !== null) {
+      <p>Distância do seu palpite: {{ r.distanciaM }} m</p>
+    } @else {
+      <p>Você não marcou um palpite.</p>
+    }
+    <p>Dicas usadas: {{ r.dicasUsadas }}@if (r.penalidadeTotal > 0) { (−{{ r.penalidadeTotal }} pontos) }</p>
     <p><strong>Pontos da rodada: {{ r.pontos }}</strong></p>
     <p>Total da partida: {{ r.pontuacaoTotal }}</p>
 

@@ -1,22 +1,46 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, defer, delay, of } from 'rxjs';
+import { Observable, catchError, map, of } from 'rxjs';
+import { API_URL } from '../api';
 import { RankingItem } from '../../models/RankingItem';
-import { JogoFakeStore } from './jogo-fake-store';
 
-const LATENCIA_MS = 300;
+interface RankingApi {
+  posicao: number;
+  usuarioId: number;
+  nome: string;
+  melhorPontuacao: number;
+  partidasJogadas: number;
+}
 
-/**
- * Hoje usa dados fake. Quando o back existir, troque por HttpClient:
- *   listar() -> GET /ranking?limite=20
- * O back devolve um item por usuário, com a melhor pontuação dele.
- */
 @Injectable({
   providedIn: 'root',
 })
 export class RankingService {
-  private readonly store = inject(JogoFakeStore);
+  private readonly http = inject(HttpClient);
 
-  listar(): Observable<RankingItem[]> {
-    return defer(() => of(this.store.ranking())).pipe(delay(LATENCIA_MS));
+  /** GET /ranking: um item por usuário, com a melhor pontuação dele. */
+  listar(limite = 20): Observable<RankingItem[]> {
+    return this.http.get<RankingApi[]>(`${API_URL}/ranking`, { params: { limite } }).pipe(
+      map((itens) =>
+        itens.map((i) => ({
+          posicao: i.posicao,
+          usuarioId: i.usuarioId,
+          nome: i.nome,
+          melhorPontuacao: i.melhorPontuacao,
+          partidas: i.partidasJogadas,
+        })),
+      ),
+    );
+  }
+
+  /** Posição do usuário no top 100 (null se não aparecer ou se a consulta falhar). */
+  posicaoDoUsuario(usuarioId: number | undefined): Observable<number | null> {
+    if (usuarioId === undefined) {
+      return of(null);
+    }
+    return this.listar(100).pipe(
+      map((itens) => itens.find((i) => i.usuarioId === usuarioId)?.posicao ?? null),
+      catchError(() => of(null)),
+    );
   }
 }
