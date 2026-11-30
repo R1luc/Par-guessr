@@ -1,0 +1,7 @@
+INSERT INTO `local` (nome, descricao, latitude, longitude, imagem_url, ativo)
+VALUES
+('Apoio Acadêmico', NULL, -5.9394563191157745, -35.26661182189388, 'apoio-academico.jpg', 1),
+('Beco das Amoras', NULL, -5.93916352135446, -35.266469858556334, 'beco-das-amoras.jpg', 1),
+('Campo de Futebol', NULL, -5.938583122970773, -35.26711435469254, 'campo-de-futebol.jpg', 1),
+('Lateral do Neefa', NULL, -5.93841594845225, -35.26620610233127, 'lateral-do-neefa.jpg', 1),
+('Lateral exterior do ginásio', NULL, -5.938059046346085, -35.26692811219089, 'lateral-exterior-ginasio.jpg', 1);

@@ -16,22 +16,21 @@
             <th scope="col">#</th>
             <th scope="col">Jogador</th>
             <th scope="col">Melhor pontuação</th>
+            <th scope="col">Partidas</th>
           </tr>
         </thead>
         <tbody>
           @for (item of lista; track item.usuarioId) {
             <tr [class.eu]="item.usuarioId === auth.user()?.id">
               <td>{{ item.posicao }}</td>
-              <td class="jogador">
-                @if (item.fotoUrl) {
-                  <img class="foto" [src]="item.fotoUrl" alt="" />
-                }
+              <td>
                 {{ item.nome }}
                 @if (item.usuarioId === auth.user()?.id) {
                   <strong>(você)</strong>
                 }
               </td>
               <td>{{ item.melhorPontuacao }}</td>
+              <td>{{ item.partidas }}</td>
             </tr>
           }
         </tbody>

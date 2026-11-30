@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NavbarComponent } from '../navbar-component/navbar-component';
 import { PartidaService } from '../core/services/partida-service';
+import { mensagemApi } from '../core/erros';
 import { ResumoPartida } from '../models/Partida';
 
 @Component({
@@ -26,6 +27,7 @@ export class ResultadoPartidaComponent implements OnInit {
 
   carregar(): void {
     this.erro.set('');
+    this.iniciando.set(false);
     this.partidas.resumo(this.partidaId).subscribe({
       next: (resumo) => {
         if (resumo.status !== 'FINALIZADA') {
@@ -35,7 +37,8 @@ export class ResultadoPartidaComponent implements OnInit {
         }
         this.resumo.set(resumo);
       },
-      error: () => this.erro.set('Não foi possível carregar o resumo desta partida.'),
+      error: (e: unknown) =>
+        this.erro.set(mensagemApi(e, 'Não foi possível carregar o resumo desta partida.')),
     });
   }
 
@@ -46,8 +49,8 @@ export class ResultadoPartidaComponent implements OnInit {
     this.iniciando.set(true);
     this.partidas.iniciar().subscribe({
       next: (partida) => this.router.navigate(['/partida', partida.id]),
-      error: () => {
-        this.erro.set('Não foi possível iniciar uma nova partida.');
+      error: (e: unknown) => {
+        this.erro.set(mensagemApi(e, 'Não foi possível iniciar uma nova partida.'));
         this.iniciando.set(false);
       },
     });

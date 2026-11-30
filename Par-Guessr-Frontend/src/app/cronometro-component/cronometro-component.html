@@ -1,1 +1,3 @@
-<p>cronometro-component works!</p>
+<p class="tempo" [class.urgente]="urgente()" role="timer" aria-label="Tempo restante">
+  {{ texto() }}
+</p>

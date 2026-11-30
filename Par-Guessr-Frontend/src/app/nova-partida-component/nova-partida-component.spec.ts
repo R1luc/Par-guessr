@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { providersHttpTeste } from '../../testing/http';
 
 import { NovaPartidaComponent } from './nova-partida-component';
 
@@ -10,7 +11,7 @@ describe('NovaPartidaComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [NovaPartidaComponent],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), ...providersHttpTeste],
     }).compileComponents();
 
     fixture = TestBed.createComponent(NovaPartidaComponent);

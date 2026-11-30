@@ -57,4 +57,28 @@ router.get('/me', autenticar, asyncHandler(async (req, res) => {
   res.json(linhas[0]);
 }));
 
+router.put('/me', autenticar, asyncHandler(async (req, res) => {
+  const nome = String((req.body || {}).nome || '').trim();
+  if (!nome) throw new HttpError(400, 'Informe o nome.');
+  await pool.query('UPDATE usuario SET nome = ? WHERE id = ?', [nome, req.usuarioId]);
+  const [linhas] = await pool.query('SELECT id, nome, email FROM usuario WHERE id = ?', [req.usuarioId]);
+  if (!linhas[0]) throw new HttpError(404, 'Usuário não encontrado.');
+  res.json(linhas[0]);
+}));
+
+router.put('/senha', autenticar, asyncHandler(async (req, res) => {
+  const { senhaAtual, novaSenha } = req.body || {};
+  if (!senhaAtual || !novaSenha) throw new HttpError(400, 'Informe a senha atual e a nova senha.');
+  if (String(novaSenha).length < 6) throw new HttpError(400, 'A nova senha deve ter ao menos 6 caracteres.');
+  const [linhas] = await pool.query('SELECT senha_hash FROM usuario WHERE id = ?', [req.usuarioId]);
+  if (!linhas[0] || !(await bcrypt.compare(String(senhaAtual), linhas[0].senha_hash))) {
+    throw new HttpError(403, 'A senha atual está incorreta.');
+  }
+  await pool.query('UPDATE usuario SET senha_hash = ? WHERE id = ?', [
+    await bcrypt.hash(String(novaSenha), 10),
+    req.usuarioId,
+  ]);
+  res.status(204).end();
+}));
+
 module.exports = router;

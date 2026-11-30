@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { Router } from '@angular/router';
 import { NavbarComponent } from '../navbar-component/navbar-component';
 import { PartidaService } from '../core/services/partida-service';
+import { mensagemApi } from '../core/erros';
 
 @Component({
   selector: 'app-nova-partida-component',
@@ -26,8 +27,8 @@ export class NovaPartidaComponent {
 
     this.partidas.iniciar().subscribe({
       next: (partida) => this.router.navigate(['/partida', partida.id]),
-      error: () => {
-        this.erro.set('Não foi possível iniciar a partida. Tente novamente.');
+      error: (e: unknown) => {
+        this.erro.set(mensagemApi(e, 'Não foi possível iniciar a partida. Tente novamente.'));
         this.carregando.set(false);
       },
     });

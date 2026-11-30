@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { NavbarComponent } from '../navbar-component/navbar-component';
 import { Auth } from '../core/services/auth';
 import { RankingService } from '../core/services/ranking-service';
+import { mensagemApi } from '../core/erros';
 import { RankingItem } from '../models/RankingItem';
 
 @Component({
@@ -26,7 +27,7 @@ export class RankingComponent implements OnInit {
     this.erro.set('');
     this.ranking.listar().subscribe({
       next: (itens) => this.itens.set(itens),
-      error: () => this.erro.set('Não foi possível carregar o ranking.'),
+      error: (e: unknown) => this.erro.set(mensagemApi(e, 'Não foi possível carregar o ranking.')),
     });
   }
 }

@@ -2,28 +2,25 @@ export interface Usuario {
   id: number;
   nome: string;
   email: string;
-  fotoUrl: string | null;
 }
 
+/** Usuário logado, com a foto de perfil (guardada só no navegador). */
 export interface UsuarioAutenticado extends Usuario {
-  nick: string;
-  password: string;
-  photo: string;
+  fotoUrl: string;
 }
- 
+
 export interface AuthResponse {
   token: string;
   usuario: Usuario;
 }
- 
+
 export interface CadastroRequest {
   nome: string;
   email: string;
   senha: string;
 }
- 
+
 export interface LoginRequest {
   email: string;
   senha: string;
 }
- 

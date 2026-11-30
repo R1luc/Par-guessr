@@ -1,16 +1,31 @@
 import { TestBed } from '@angular/core/testing';
+import { HttpTestingController } from '@angular/common/http/testing';
+import { providersHttpTeste } from '../../../testing/http';
+import { API_URL } from '../api';
+import { RankingItem } from '../../models/RankingItem';
 
 import { RankingService } from './ranking-service';
 
 describe('RankingService', () => {
   let service: RankingService;
+  let http: HttpTestingController;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({ providers: providersHttpTeste });
     service = TestBed.inject(RankingService);
+    http = TestBed.inject(HttpTestingController);
   });
 
-  it('should be created', () => {
-    expect(service).toBeTruthy();
+  afterEach(() => http.verify());
+
+  it('converte a resposta da API', () => {
+    let itens: RankingItem[] = [];
+    service.listar(10).subscribe((lista) => (itens = lista));
+
+    const req = http.expectOne((r) => r.url === `${API_URL}/ranking`);
+    expect(req.request.params.get('limite')).toBe('10');
+    req.flush([{ posicao: 1, usuarioId: 3, nome: 'Ana', melhorPontuacao: 900, partidasJogadas: 2 }]);
+
+    expect(itens).toEqual([{ posicao: 1, usuarioId: 3, nome: 'Ana', melhorPontuacao: 900, partidas: 2 }]);
   });
 });

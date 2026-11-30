@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { providersHttpTeste } from '../../testing/http';
 
 import { LoginComponent } from './login-component';
 
@@ -10,7 +11,7 @@ describe('LoginComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [LoginComponent],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), ...providersHttpTeste],
     }).compileComponents();
 
     fixture = TestBed.createComponent(LoginComponent);

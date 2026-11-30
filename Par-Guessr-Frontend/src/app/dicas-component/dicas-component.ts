@@ -10,16 +10,12 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 export class DicasComponent {
   readonly dicasUsadas = input(0);
   readonly maxDicas = input(0);
-  readonly multiplicadorAtual = input(1);
-  /** null quando não há mais dicas */
-  readonly multiplicadorProximaDica = input<number | null>(null);
+  /** Pontos descontados por dica (0 = não informado) */
+  readonly penalidade = input(0);
   readonly desabilitado = input(false);
 
   readonly pedir = output<void>();
 
-  /** Quanto a próxima dica reduz a pontuação, em %. null se não há mais dicas. */
-  readonly custoPct = computed(() => {
-    const proxima = this.multiplicadorProximaDica();
-    return proxima === null ? null : Math.round((this.multiplicadorAtual() - proxima) * 100);
-  });
+  readonly restantes = computed(() => Math.max(0, this.maxDicas() - this.dicasUsadas()));
+  readonly descontoAcumulado = computed(() => this.dicasUsadas() * this.penalidade());
 }

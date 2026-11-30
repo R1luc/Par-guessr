@@ -1,23 +1,22 @@
+import { PontoMapa } from './Rodada';
+
 export interface ResultadoRodada {
   rodadaId: number;
   numero: number;
   nomeLocal: string;
+  descricaoLocal: string | null;
+  /** Object URL da foto nítida; vazio se não foi possível carregar */
   imagemOriginalUrl: string;
-  palpiteX: number;
-  palpiteY: number;
-  respostaX: number;
-  respostaY: number;
-  /** 0 a 100 */
-  proximidadePct: number;
-  /** Opcional: depende da escala da planta */
-  distanciaM?: number;
+  /** null quando o tempo acabou sem palpite */
+  palpite: PontoMapa | null;
+  resposta: PontoMapa;
+  /** Distância em metros entre o palpite e o local (null sem palpite) */
+  distanciaM: number | null;
   dicasUsadas: number;
-  multiplicadorDicas: number;
-  /** Pontos só pela proximidade */
-  pontosBase: number;
-  /** pontosBase × multiplicadorDicas */
+  /** Total descontado pelas dicas */
+  penalidadeTotal: number;
   pontos: number;
   pontuacaoTotal: number;
+  tempoEsgotado: boolean;
   ultimaRodada: boolean;
 }
- 

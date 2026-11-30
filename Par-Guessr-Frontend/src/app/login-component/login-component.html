@@ -15,9 +15,9 @@
       <small>Informe sua senha.</small>
     }
 
-    <button type="submit">Entrar</button>
-    @if (errorMessage) {
-      <small>{{ errorMessage }}</small>
+    <button type="submit" [disabled]="enviando()">{{ enviando() ? 'Entrando...' : 'Entrar' }}</button>
+    @if (errorMessage()) {
+      <small role="alert">{{ errorMessage() }}</small>
     }
   </form>
 
