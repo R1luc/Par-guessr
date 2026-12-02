@@ -18,15 +18,21 @@ module.exports = {
     database: process.env.DB_NAME || 'par_guessr',
   },
   imagensDir: path.resolve(process.env.IMAGENS_DIR || path.join(__dirname, '..', 'imagens')),
+  planta: {
+    largura: 1520,
+    altura: 920,
+    metrosPorPixel: 0.19,
+  },
   // Regras do jogo (tudo calculado no backend)
   jogo: {
     totalRodadas: 5,
-    tempoLimiteSeg: 60,
+    tempoLimiteSeg: 30,
     toleranciaSeg: 2,      // folga para latência de rede
     totalDicas: 4,
     pontosMax: 1000,
-    escalaMetros: 150,     // quanto maior, mais "perdoa" erros de distância
-    penalidadeDica: 100,   // pontos descontados por dica usada
+    raioPontuacaoMaximaM: 7,
+    distanciaZeroPontosM: 50,
+    descontoDicaPercentual: 20,
     blurSigma: 25,         // intensidade do borrado
   },
 };

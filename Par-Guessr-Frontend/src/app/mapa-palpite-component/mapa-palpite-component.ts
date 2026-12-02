@@ -128,6 +128,7 @@ export class MapaPalpiteComponent {
   }
 
   private escolherPonto(latlng: L.LatLng): void {
+    console.log(JSON.stringify(this.paraPonto(latlng)));
     if (this.desabilitado() || this.resposta()) {
       return;
     }

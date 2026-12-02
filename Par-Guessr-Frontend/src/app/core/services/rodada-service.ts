@@ -2,7 +2,6 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, forkJoin, map, of, switchMap } from 'rxjs';
 import { API_URL } from '../api';
-import { coordenadaParaPonto, pontoParaCoordenada } from '../planta-geo';
 import { EstadoDicas, PontoMapa, Rodada } from '../../models/Rodada';
 import { ResultadoRodada } from '../../models/ResultadoRodada';
 
@@ -14,12 +13,10 @@ interface RodadaApi {
   tempoRestanteSeg: number;
   dicasUsadas: number;
   dicasRestantes: number;
-  penalidadeDica?: number;
 }
 
 interface DicaApi {
   numero: number;
-  penalidade: number;
   dicasRestantes: number;
 }
 
@@ -28,7 +25,8 @@ interface PalpiteApi {
   distanciaM: number | null;
   tempoEsgotado: boolean;
   dicasUsadas: number;
-  local: { nome: string; descricao: string | null; latitude: number; longitude: number };
+  penalidadeTotal: number;
+  local: { nome: string; descricao: string | null; x: number; y: number };
   pontuacaoTotal: number;
   partidaFinalizada: boolean;
 }
@@ -54,7 +52,6 @@ export class RodadaService {
         imagemUrl,
         dicasUsadas: estado.dicasUsadas,
         maxDicas: estado.dicasUsadas + estado.dicasRestantes,
-        penalidadeDica: estado.penalidadeDica ?? 0,
       })),
     );
   }
@@ -86,7 +83,7 @@ export class RodadaService {
 
   /** Com `palpite` nulo (tempo esgotado), o back fecha a rodada com 0 ponto. */
   enviarPalpite(rodada: Rodada, palpite: PontoMapa | null): Observable<ResultadoRodada> {
-    const corpo = palpite ? pontoParaCoordenada(palpite) : {};
+    const corpo = palpite ? { x: palpite.x, y: palpite.y } : {};
     return this.http.post<PalpiteApi>(`${API_URL}/rodadas/${rodada.rodadaId}/palpite`, corpo).pipe(
       switchMap((res) =>
         this.imagem(rodada.rodadaId).pipe(
@@ -98,13 +95,10 @@ export class RodadaService {
             descricaoLocal: res.local.descricao ?? null,
             imagemOriginalUrl,
             palpite,
-            resposta: coordenadaParaPonto({
-              latitude: res.local.latitude,
-              longitude: res.local.longitude,
-            }),
+            resposta: { x: res.local.x, y: res.local.y },
             distanciaM: res.distanciaM === null ? null : Math.round(res.distanciaM),
             dicasUsadas: res.dicasUsadas,
-            penalidadeTotal: res.dicasUsadas * rodada.penalidadeDica,
+            penalidadeTotal: res.penalidadeTotal,
             pontos: res.pontos,
             pontuacaoTotal: res.pontuacaoTotal,
             tempoEsgotado: res.tempoEsgotado,

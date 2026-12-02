@@ -1,8 +1,5 @@
 <section aria-label="Dicas">
   <p>Dicas usadas: {{ dicasUsadas() }} de {{ maxDicas() }}</p>
-  @if (penalidade() > 0) {
-    <p>Desconto acumulado: −{{ descontoAcumulado() }} pontos</p>
-  }
   <button
     type="button"
     (click)="pedir.emit()"
@@ -10,8 +7,6 @@
   >
     @if (restantes() === 0) {
       Sem mais dicas
-    } @else if (penalidade() > 0) {
-      Pedir dica (−{{ penalidade() }} pontos)
     } @else {
       Pedir dica
     }

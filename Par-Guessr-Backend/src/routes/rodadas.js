@@ -3,7 +3,7 @@ const { pool, comTransacao } = require('../db');
 const { jogo } = require('../config');
 const { autenticar } = require('../middlewares/auth');
 const { HttpError, asyncHandler, lerId } = require('../utils/erros');
-const { haversine, calcularPontos } = require('../utils/geo');
+const { distanciaPlanta, calcularPontos } = require('../utils/geo');
 const { gerarImagemBorrada } = require('../utils/imagem');
 
 const router = express.Router();
@@ -41,7 +41,6 @@ router.get('/:id', asyncHandler(async (req, res) => {
     totalRodadas: jogo.totalRodadas,
     tempoLimiteSeg: r.tempo_limite_seg,
     tempoRestanteSeg: r.respondida_em ? 0 : tempoRestante(r),
-    penalidadeDica: jogo.penalidadeDica,
     dicasUsadas: dicas,
     dicasRestantes: jogo.totalDicas - dicas,
     respondida: !!r.respondida_em,
@@ -49,12 +48,12 @@ router.get('/:id', asyncHandler(async (req, res) => {
 
   if (r.respondida_em) {
     const [[l]] = await pool.query(
-      'SELECT nome, descricao, latitude, longitude FROM `local` WHERE id = ?', [r.local_id]
+      'SELECT nome, descricao, pos_x AS x, pos_y AS y FROM `local` WHERE id = ?', [r.local_id]
     );
     resposta.resultado = {
       pontos: r.pontos,
       distanciaM: r.distancia_m,
-      palpite: { latitude: r.palpite_lat, longitude: r.palpite_lng },
+      palpite: { x: r.palpite_x, y: r.palpite_y },
       local: l,
     };
   }
@@ -97,57 +96,57 @@ router.post('/:id/dica', asyncHandler(async (req, res) => {
     const quadrado = paraArray(r.ordem_quadrados)[usadas];
     await conn.query(
       'INSERT INTO rodada_dica (rodada_id, numero, quadrado_revelado, penalidade) VALUES (?, ?, ?, ?)',
-      [rodadaId, usadas + 1, quadrado, jogo.penalidadeDica]
+      [rodadaId, usadas + 1, quadrado, jogo.descontoDicaPercentual]
     );
     return {
       numero: usadas + 1,
-      penalidade: jogo.penalidadeDica,
       dicasRestantes: jogo.totalDicas - (usadas + 1),
     };
   });
   res.status(201).json(resultado);
 }));
 
-// POST /rodadas/:id/palpite  { latitude, longitude }
+// POST /rodadas/:id/palpite  { x, y }
 // Se o tempo esgotou, o corpo pode ir vazio: a rodada fecha com 0 pontos.
 router.post('/:id/palpite', asyncHandler(async (req, res) => {
   const rodadaId = lerId(req.params.id);
-  const { latitude, longitude } = req.body || {};
+  const { x, y } = req.body || {};
 
   const resultado = await comTransacao(async (conn) => {
     const r = await carregarRodada(conn, rodadaId, req.usuarioId, true);
     if (r.respondida_em) throw new HttpError(409, 'Esta rodada já foi respondida.');
 
     const tempoEsgotado = esgotada(r);
-    const temPalpite = latitude !== undefined && longitude !== undefined && latitude !== null && longitude !== null;
+    const temPalpite = x !== undefined && y !== undefined && x !== null && y !== null;
 
     if (temPalpite) {
-      const lat = Number(latitude);
-      const lng = Number(longitude);
-      if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
-        throw new HttpError(400, 'Coordenadas inválidas.');
+      const px = Number(x);
+      const py = Number(y);
+      if (!Number.isFinite(px) || !Number.isFinite(py) || px < 0 || px > 1 || py < 0 || py > 1) {
+        throw new HttpError(400, 'Posição inválida.');
       }
     } else if (!tempoEsgotado) {
-      throw new HttpError(400, 'Informe latitude e longitude do palpite.');
+      throw new HttpError(400, 'Informe a posição (x, y) do palpite.');
     }
 
     const [[local]] = await conn.query(
-      'SELECT nome, descricao, latitude, longitude FROM `local` WHERE id = ?', [r.local_id]
+      'SELECT nome, descricao, pos_x AS x, pos_y AS y FROM `local` WHERE id = ?', [r.local_id]
     );
     const [[{ dicas }]] = await conn.query(
       'SELECT COUNT(*) AS dicas FROM rodada_dica WHERE rodada_id = ?', [rodadaId]
     );
 
-    const lat = temPalpite ? Number(latitude) : null;
-    const lng = temPalpite ? Number(longitude) : null;
-    const distanciaM = temPalpite ? haversine(lat, lng, local.latitude, local.longitude) : null;
+    const px = temPalpite ? Number(x) : null;
+    const py = temPalpite ? Number(y) : null;
+    const distanciaM = temPalpite ? distanciaPlanta(px, py, local.x, local.y) : null;
+    const pontosSemDicas = tempoEsgotado || !temPalpite ? 0 : calcularPontos(distanciaM, 0);
     const pontos = tempoEsgotado || !temPalpite ? 0 : calcularPontos(distanciaM, dicas);
 
     await conn.query(
       `UPDATE rodada
-       SET respondida_em = NOW(), palpite_lat = ?, palpite_lng = ?, distancia_m = ?, pontos = ?
+       SET respondida_em = NOW(), palpite_x = ?, palpite_y = ?, distancia_m = ?, pontos = ?
        WHERE id = ?`,
-      [lat, lng, distanciaM === null ? null : Math.round(distanciaM * 100) / 100, pontos, rodadaId]
+      [px, py, distanciaM === null ? null : Math.round(distanciaM * 100) / 100, pontos, rodadaId]
     );
     await conn.query(
       `UPDATE partida
@@ -170,7 +169,8 @@ router.post('/:id/palpite', asyncHandler(async (req, res) => {
       distanciaM: distanciaM === null ? null : Math.round(distanciaM * 100) / 100,
       tempoEsgotado,
       dicasUsadas: dicas,
-      palpite: temPalpite ? { latitude: lat, longitude: lng } : null,
+      penalidadeTotal: pontosSemDicas - pontos,
+      palpite: temPalpite ? { x: px, y: py } : null,
       local,
       partidaId: r.partida_id,
       pontuacaoTotal: p.pontuacao_total,

@@ -13,8 +13,6 @@ export interface Rodada extends EstadoDicas {
   tempoLimiteSeg: number;
   /** Tempo que faltava quando a rodada foi carregada (o back é quem manda no relógio) */
   tempoRestanteSeg: number;
-  /** Pontos descontados por dica (0 se o back não informar) */
-  penalidadeDica: number;
 }
 
 /** Posição na planta, normalizada de 0 a 1 (origem: canto superior esquerdo). */

@@ -1,22 +1,20 @@
-const { jogo } = require('../config');
+const { jogo, planta } = require('../config');
 
-const RAIO_TERRA_M = 6371000;
-const rad = (graus) => (graus * Math.PI) / 180;
-
-// Distância em metros entre dois pontos (fórmula de Haversine)
-function haversine(lat1, lng1, lat2, lng2) {
-  const dLat = rad(lat2 - lat1);
-  const dLng = rad(lng2 - lng1);
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng / 2) ** 2;
-  return 2 * RAIO_TERRA_M * Math.asin(Math.sqrt(a));
+// Distância em metros entre dois pontos da planta (x e y normalizados de 0 a 1)
+function distanciaPlanta(x1, y1, x2, y2) {
+  const dxPx = (x1 - x2) * planta.largura;
+  const dyPx = (y1 - y2) * planta.altura;
+  return Math.hypot(dxPx, dyPx) * planta.metrosPorPixel;
 }
 
-// Pontuação decai exponencialmente com a distância; cada dica desconta pontos
+// Pontuação cai linearmente entre o raio máximo e a distância que zera os pontos.
 function calcularPontos(distanciaM, dicasUsadas) {
-  const base = Math.round(jogo.pontosMax * Math.exp(-distanciaM / jogo.escalaMetros));
-  return Math.max(0, base - dicasUsadas * jogo.penalidadeDica);
+  const distanciaAlemDaFaixaMaxima = Math.max(0, distanciaM - jogo.raioPontuacaoMaximaM);
+  const distanciaComPontos = jogo.distanciaZeroPontosM - jogo.raioPontuacaoMaximaM;
+  const fatorDistancia = Math.max(0, 1 - distanciaAlemDaFaixaMaxima / distanciaComPontos);
+  const base = Math.round(jogo.pontosMax * fatorDistancia);
+  const multiplicadorDicas = (1 - jogo.descontoDicaPercentual / 100) ** dicasUsadas;
+  return Math.max(0, Math.round(base * multiplicadorDicas));
 }
 
-module.exports = { haversine, calcularPontos };
+module.exports = { distanciaPlanta, calcularPontos };

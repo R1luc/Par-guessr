@@ -12,7 +12,8 @@ router.use(autenticar);
 async function criarRodada(conn, partidaId, numero) {
   const [locais] = await conn.query(
     `SELECT id FROM \`local\`
-     WHERE ativo = 1 AND id NOT IN (SELECT local_id FROM rodada WHERE partida_id = ?)
+     WHERE ativo = 1 AND pos_x IS NOT NULL
+       AND id NOT IN (SELECT local_id FROM rodada WHERE partida_id = ?)
      ORDER BY RAND() LIMIT 1`,
     [partidaId]
   );
@@ -35,7 +36,9 @@ async function criarRodada(conn, partidaId, numero) {
 
 // POST /partidas  -> cria a partida e já sorteia a rodada 1
 router.post('/', asyncHandler(async (req, res) => {
-  const [[{ total }]] = await pool.query('SELECT COUNT(*) AS total FROM `local` WHERE ativo = 1');
+  const [[{ total }]] = await pool.query(
+    'SELECT COUNT(*) AS total FROM `local` WHERE ativo = 1 AND pos_x IS NOT NULL'
+  );
   if (total < jogo.totalRodadas) {
     throw new HttpError(409, `Cadastre ao menos ${jogo.totalRodadas} locais ativos para jogar.`);
   }
@@ -88,8 +91,8 @@ router.get('/:id', asyncHandler(async (req, res) => {
   // O local só aparece depois que a rodada foi respondida
   const [rodadas] = await pool.query(
     `SELECT r.id, r.numero, r.pontos, r.distancia_m AS distanciaM,
-            r.palpite_lat AS palpiteLat, r.palpite_lng AS palpiteLng,
-            l.nome AS localNome, l.latitude AS localLat, l.longitude AS localLng,
+            r.palpite_x AS palpiteX, r.palpite_y AS palpiteY,
+            l.nome AS localNome, l.pos_x AS localX, l.pos_y AS localY,
             (SELECT COUNT(*) FROM rodada_dica d WHERE d.rodada_id = r.id) AS dicasUsadas
      FROM rodada r JOIN \`local\` l ON l.id = r.local_id
      WHERE r.partida_id = ? AND r.respondida_em IS NOT NULL
