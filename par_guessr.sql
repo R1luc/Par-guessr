@@ -45,7 +45,7 @@ INSERT INTO `local` (`id`, `nome`, `descricao`, `pos_x`, `pos_y`, `imagem_url`, 
 (1, 'Apoio Acadêmico', NULL, 0.5, 0.8098, 'apoio-academico.jpg', 1),
 (2, 'Beco das Amoras', NULL, 0.5493, 0.6196, 'beco-das-amoras.jpg', 1),
 (3, 'Campo de Futebol', NULL, 0.3191, 0.3261, 'campo-de-futebol.jpg', 1),
-(4, 'Lateral do Neefa', NULL, 0.6316, 0.2446, 'lateral-do-neefa.jpg', 1),
+(4, 'Lateral do Neefa', NULL, 0.6316, 0.2446, 'neefa-01.jpg', 1),
 (5, 'Lateral exterior do ginásio', NULL, 0.3882, 0.0435, 'lateral-exterior-ginasio.jpg', 1);
 
 -- --------------------------------------------------------
