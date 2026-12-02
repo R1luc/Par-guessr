@@ -81,9 +81,10 @@ router.get('/:id', asyncHandler(async (req, res) => {
   const partidaId = lerId(req.params.id);
 
   const [ps] = await pool.query(
-    `SELECT id, pontuacao_total AS pontuacaoTotal, status,
-            iniciada_em AS iniciadaEm, finalizada_em AS finalizadaEm
-     FROM partida WHERE id = ? AND usuario_id = ?`,
+    `SELECT p.id, p.usuario_id AS usuarioId, p.pontuacao_total AS pontuacaoTotal, p.status,
+            p.iniciada_em AS iniciadaEm, p.finalizada_em AS finalizadaEm, u.nome AS jogadorNome
+     FROM partida p JOIN usuario u ON u.id = p.usuario_id
+     WHERE p.id = ? AND (p.usuario_id = ? OR p.status = 'finalizada')`,
     [partidaId, req.usuarioId]
   );
   if (!ps[0]) throw new HttpError(404, 'Partida não encontrada.');

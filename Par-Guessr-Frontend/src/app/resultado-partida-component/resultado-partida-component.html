@@ -2,14 +2,19 @@
 <main>
   @if (erro()) {
     <p role="alert">{{ erro() }}</p>
-    <button type="button" (click)="carregar()">Tentar de novo</button>
-    <a routerLink="/jogar">Iniciar uma nova partida</a>
+    @if (veioDoRanking) {
+      <a routerLink="/ranking">Voltar</a>
+    } @else {
+      <button type="button" (click)="carregar()">Tentar de novo</button>
+      <a routerLink="/jogar">Iniciar uma nova partida</a>
+    }
   } @else if (resumo(); as r) {
     <h1>Fim de jogo!</h1>
 
+    <p>Jogador: <strong>{{ r.jogadorNome }}</strong></p>
     <p class="total">Pontuação final: <strong>{{ r.pontuacaoTotal }}</strong></p>
     @if (r.posicaoRanking !== null) {
-      <p>Você está na posição <strong>{{ r.posicaoRanking }}</strong> do ranking.</p>
+      <p>Posição no ranking: <strong>{{ r.posicaoRanking }}</strong></p>
     }
 
     <table>
@@ -36,12 +41,18 @@
       </tbody>
     </table>
 
-    <div class="acoes">
-      <button type="button" (click)="jogarNovamente()" [disabled]="iniciando()">
-        {{ iniciando() ? 'Iniciando...' : 'Jogar novamente' }}
-      </button>
-      <a routerLink="/ranking">Ver ranking</a>
-    </div>
+    @if (veioDoRanking || r.jogadorId !== auth.user()?.id) {
+      <div class="acoes">
+        <a routerLink="/ranking">Voltar</a>
+      </div>
+    } @else {
+      <div class="acoes">
+        <button type="button" (click)="jogarNovamente()" [disabled]="iniciando()">
+          {{ iniciando() ? 'Iniciando...' : 'Jogar novamente' }}
+        </button>
+        <a routerLink="/ranking">Ver ranking</a>
+      </div>
+    }
   } @else {
     <p>Carregando...</p>
   }

@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, of } from 'rxjs';
 import { API_URL } from '../api';
@@ -8,8 +8,8 @@ interface RankingApi {
   posicao: number;
   usuarioId: number;
   nome: string;
+  melhorPartidaId: number;
   melhorPontuacao: number;
-  partidasJogadas: number;
 }
 
 @Injectable({
@@ -19,15 +19,20 @@ export class RankingService {
   private readonly http = inject(HttpClient);
 
   /** GET /ranking: um item por usuário, com a melhor pontuação dele. */
-  listar(limite = 20): Observable<RankingItem[]> {
-    return this.http.get<RankingApi[]>(`${API_URL}/ranking`, { params: { limite } }).pipe(
+  listar(limite = 20, busca = ''): Observable<RankingItem[]> {
+    const termo = busca.trim();
+    let params = new HttpParams().set('limite', limite);
+    if (termo) {
+      params = params.set('busca', termo);
+    }
+    return this.http.get<RankingApi[]>(`${API_URL}/ranking`, { params }).pipe(
       map((itens) =>
         itens.map((i) => ({
           posicao: i.posicao,
           usuarioId: i.usuarioId,
           nome: i.nome,
+          melhorPartidaId: i.melhorPartidaId,
           melhorPontuacao: i.melhorPontuacao,
-          partidas: i.partidasJogadas,
         })),
       ),
     );

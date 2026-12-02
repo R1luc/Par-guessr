@@ -20,12 +20,17 @@ describe('RankingService', () => {
 
   it('converte a resposta da API', () => {
     let itens: RankingItem[] = [];
-    service.listar(10).subscribe((lista) => (itens = lista));
+    service.listar(10, ' Ana ').subscribe((lista) => (itens = lista));
 
     const req = http.expectOne((r) => r.url === `${API_URL}/ranking`);
     expect(req.request.params.get('limite')).toBe('10');
-    req.flush([{ posicao: 1, usuarioId: 3, nome: 'Ana', melhorPontuacao: 900, partidasJogadas: 2 }]);
+    expect(req.request.params.get('busca')).toBe('Ana');
+    req.flush([
+      { posicao: 1, usuarioId: 3, nome: 'Ana', melhorPartidaId: 12, melhorPontuacao: 900 },
+    ]);
 
-    expect(itens).toEqual([{ posicao: 1, usuarioId: 3, nome: 'Ana', melhorPontuacao: 900, partidas: 2 }]);
+    expect(itens).toEqual([
+      { posicao: 1, usuarioId: 3, nome: 'Ana', melhorPartidaId: 12, melhorPontuacao: 900 },
+    ]);
   });
 });

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NavbarComponent } from '../navbar-component/navbar-component';
+import { Auth } from '../core/services/auth';
 import { PartidaService } from '../core/services/partida-service';
 import { mensagemApi } from '../core/erros';
 import { ResumoPartida } from '../models/Partida';
@@ -15,7 +16,10 @@ import { ResumoPartida } from '../models/Partida';
 export class ResultadoPartidaComponent implements OnInit {
   private readonly partidas = inject(PartidaService);
   private readonly router = inject(Router);
-  private readonly partidaId = Number(inject(ActivatedRoute).snapshot.paramMap.get('id'));
+  private readonly route = inject(ActivatedRoute);
+  readonly auth = inject(Auth);
+  readonly veioDoRanking = this.route.snapshot.queryParamMap.get('origem') === 'ranking';
+  private readonly partidaId = Number(this.route.snapshot.paramMap.get('id'));
 
   readonly resumo = signal<ResumoPartida | null>(null);
   readonly erro = signal('');

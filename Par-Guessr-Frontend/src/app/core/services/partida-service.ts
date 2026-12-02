@@ -2,7 +2,6 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map, of, switchMap, throwError } from 'rxjs';
 import { API_URL } from '../api';
-import { Auth } from './auth';
 import { RankingService } from './ranking-service';
 import { RodadaService } from './rodada-service';
 import { Partida, ResumoPartida, StatusPartida } from '../../models/Partida';
@@ -11,6 +10,8 @@ import { Rodada } from '../../models/Rodada';
 interface DetalhePartidaApi {
   partida: {
     id: number;
+    usuarioId: number;
+    jogadorNome: string;
     pontuacaoTotal: number;
     status: 'em_andamento' | 'finalizada';
     iniciadaEm: string;
@@ -33,7 +34,6 @@ const paraStatus = (s: string): StatusPartida => (s === 'finalizada' ? 'FINALIZA
 })
 export class PartidaService {
   private readonly http = inject(HttpClient);
-  private readonly auth = inject(Auth);
   private readonly rodadas = inject(RodadaService);
   private readonly ranking = inject(RankingService);
 
@@ -79,6 +79,8 @@ export class PartidaService {
         const status = paraStatus(d.partida.status);
         const montar = (posicaoRanking: number | null): ResumoPartida => ({
           partidaId,
+          jogadorId: d.partida.usuarioId,
+          jogadorNome: d.partida.jogadorNome,
           status,
           pontuacaoTotal: d.partida.pontuacaoTotal,
           posicaoRanking,
@@ -93,7 +95,7 @@ export class PartidaService {
         if (status !== 'FINALIZADA') {
           return of(montar(null));
         }
-        return this.ranking.posicaoDoUsuario(this.auth.user()?.id).pipe(map(montar));
+        return this.ranking.posicaoDoUsuario(d.partida.usuarioId).pipe(map(montar));
       }),
     );
   }

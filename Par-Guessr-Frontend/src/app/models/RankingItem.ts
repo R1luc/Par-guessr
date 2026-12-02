@@ -4,6 +4,6 @@ export interface RankingItem {
   posicao: number;
   usuarioId: number;
   nome: string;
+  melhorPartidaId: number;
   melhorPontuacao: number;
-  partidas: number;
 }

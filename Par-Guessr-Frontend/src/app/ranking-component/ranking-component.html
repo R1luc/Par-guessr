@@ -2,12 +2,31 @@
 <main>
   <h1>Ranking</h1>
 
+  <form (submit)="buscar($event)">
+    <label for="busca-jogador">Pesquisar jogador</label>
+    <input
+      #campoBusca
+      id="busca-jogador"
+      type="search"
+      [value]="busca()"
+      (input)="busca.set(campoBusca.value)"
+    />
+    <button type="submit">Buscar</button>
+    @if (busca()) {
+      <button type="button" (click)="limparBusca(campoBusca)">Limpar</button>
+    }
+  </form>
+
   @if (erro()) {
     <p role="alert">{{ erro() }}</p>
     <button type="button" (click)="carregar()">Tentar de novo</button>
   } @else if (itens(); as lista) {
     @if (lista.length === 0) {
-      <p>Ninguém pontuou ainda. Seja o primeiro!</p>
+      @if (busca().trim()) {
+        <p>Nenhum jogador encontrado com esse nome.</p>
+      } @else {
+        <p>Ninguém pontuou ainda. Seja o primeiro!</p>
+      }
     } @else {
       <table>
         <caption>Melhor pontuação de cada jogador</caption>
@@ -15,8 +34,8 @@
           <tr>
             <th scope="col">#</th>
             <th scope="col">Jogador</th>
-            <th scope="col">Melhor pontuação</th>
-            <th scope="col">Partidas</th>
+            <th scope="col">Pontuação</th>
+            <th scope="col">Resumo</th>
           </tr>
         </thead>
         <tbody>
@@ -30,7 +49,14 @@
                 }
               </td>
               <td>{{ item.melhorPontuacao }}</td>
-              <td>{{ item.partidas }}</td>
+              <td>
+                <a
+                  [routerLink]="['/partida', item.melhorPartidaId, 'resumo']"
+                  [queryParams]="{ origem: 'ranking' }"
+                >
+                  Ver resumo
+                </a>
+              </td>
             </tr>
           }
         </tbody>

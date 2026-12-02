@@ -20,6 +20,8 @@ export interface ResumoRodada {
 
 export interface ResumoPartida {
   partidaId: number;
+  jogadorId: number;
+  jogadorNome: string;
   status: StatusPartida;
   pontuacaoTotal: number;
   /** Posição do jogador no ranking (melhor pontuação); null se fora do top 100 */
