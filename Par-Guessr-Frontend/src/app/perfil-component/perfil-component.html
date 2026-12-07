@@ -1,57 +1,61 @@
-<app-navbar-component />
-<main>
-  <h1>Perfil</h1>
-  @if (auth.user(); as user) {
-    <label class="photo-picker" for="photo" title="Alterar foto de perfil">
-      <img class="profile-photo" [src]="user.fotoUrl" alt="Foto de perfil" />
-      <span>Alterar foto</span>
-    </label>
-    <input id="photo" class="visually-hidden" type="file" accept="image/*" (change)="changePhoto($event)" />
+<div class="perfil-page">
+  <app-navbar-component />
+  <main class="perfil-main">
+    <section class="perfil-card">
+      <h1>Perfil</h1>
+      @if (auth.user(); as user) {
+        <label class="photo-picker" for="photo" title="Alterar foto de perfil">
+          <img class="profile-photo" [src]="user.fotoUrl" alt="Foto de perfil" />
+          <span>Alterar foto</span>
+        </label>
+        <input id="photo" class="visually-hidden" type="file" accept="image/*" (change)="changePhoto($event)" />
 
-    <div class="profile-row">
-      <strong>Nome de Usuário:</strong>
-      @if (editingNick()) {
-        <form [formGroup]="profileForm" (ngSubmit)="updateProfile()" class="inline-form">
-          <input id="nick" type="text" formControlName="nick" aria-label="Nome de Usuário" />
-          <button type="submit">Salvar</button>
-          <button type="button" (click)="cancelNickEdit()">Cancelar</button>
-        </form>
-      } @else {
-        <span>{{ user.nome }}</span>
-        <button type="button" (click)="editingNick.set(true)">Alterar</button>
+        <div class="profile-row">
+          <strong>Nome de Usuário:</strong>
+          @if (editingNick()) {
+            <form [formGroup]="profileForm" (ngSubmit)="updateProfile()" class="inline-form">
+              <input id="nick" type="text" formControlName="nick" aria-label="Nome de Usuário" />
+              <button type="submit">Salvar</button>
+              <button type="button" (click)="cancelNickEdit()">Cancelar</button>
+            </form>
+          } @else {
+            <span>{{ user.nome }}</span>
+            <button type="button" (click)="editingNick.set(true)">Alterar</button>
+          }
+        </div>
+
+        <p class="profile-detail"><strong>E-mail:</strong> {{ user.email }}</p>
+        @if (estatisticas(); as e) {
+          <p class="profile-detail"><strong>Partidas jogadas:</strong> {{ e.partidas }}</p>
+          <p class="profile-detail"><strong>Pontuação recorde:</strong> {{ e.pontuacaoRecorde }}</p>
+        }
+        <div class="profile-row">
+          <strong>Senha:</strong>
+          <span>••••••••</span>
+          <button type="button" (click)="showPasswordForm.set(!showPasswordForm())">
+            {{ showPasswordForm() ? 'Cancelar' : 'Mudar senha' }}
+          </button>
+        </div>
+
+        @if (showPasswordForm()) {
+          <form class="password-form" [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+            <label for="current-password">Senha atual</label>
+            <input id="current-password" type="password" formControlName="currentPassword" autocomplete="current-password" />
+
+            <label for="new-password">Nova senha (mínimo 6 caracteres)</label>
+            <input id="new-password" type="password" formControlName="newPassword" autocomplete="new-password" />
+
+            <button type="submit">Alterar senha</button>
+          </form>
+        }
+
+        @if (message()) {
+          <p class="success" role="status">{{ message() }}</p>
+        }
+        @if (errorMessage()) {
+          <p class="error" role="alert">{{ errorMessage() }}</p>
+        }
       }
-    </div>
-
-    <p><strong>E-mail:</strong> {{ user.email }}</p>
-    @if (estatisticas(); as e) {
-      <p><strong>Partidas jogadas:</strong> {{ e.partidas }}</p>
-      <p><strong>Pontuação recorde:</strong> {{ e.pontuacaoRecorde }}</p>
-    }
-    <div class="profile-row">
-      <strong>Senha:</strong>
-      <span>••••••••</span>
-      <button type="button" (click)="showPasswordForm.set(!showPasswordForm())">
-        {{ showPasswordForm() ? 'Cancelar' : 'Mudar senha' }}
-      </button>
-    </div>
-
-    @if (showPasswordForm()) {
-      <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
-        <label for="current-password">Senha atual</label>
-        <input id="current-password" type="password" formControlName="currentPassword" autocomplete="current-password" />
-
-        <label for="new-password">Nova senha (mínimo 6 caracteres)</label>
-        <input id="new-password" type="password" formControlName="newPassword" autocomplete="new-password" />
-
-        <button type="submit">Alterar senha</button>
-      </form>
-    }
-
-    @if (message()) {
-      <p class="success" role="status">{{ message() }}</p>
-    }
-    @if (errorMessage()) {
-      <p class="error" role="alert">{{ errorMessage() }}</p>
-    }
-  }
-</main>
+    </section>
+  </main>
+</div>

@@ -1,59 +1,65 @@
-<app-navbar-component />
-<main>
-  @if (erro()) {
-    <p role="alert">{{ erro() }}</p>
-    @if (veioDoRanking) {
-      <a routerLink="/ranking">Voltar</a>
-    } @else {
-      <button type="button" (click)="carregar()">Tentar de novo</button>
-      <a routerLink="/jogar">Iniciar uma nova partida</a>
-    }
-  } @else if (resumo(); as r) {
-    <h1>Fim de jogo!</h1>
-
-    <p>Jogador: <strong>{{ r.jogadorNome }}</strong></p>
-    <p class="total">Pontuação final: <strong>{{ r.pontuacaoTotal }}</strong></p>
-    @if (r.posicaoRanking !== null) {
-      <p>Posição no ranking: <strong>{{ r.posicaoRanking }}</strong></p>
-    }
-
-    <table>
-      <caption>Resultado por rodada</caption>
-      <thead>
-        <tr>
-          <th scope="col">Rodada</th>
-          <th scope="col">Local</th>
-          <th scope="col">Distância</th>
-          <th scope="col">Dicas</th>
-          <th scope="col">Pontos</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (rodada of r.rodadas; track rodada.numero) {
-          <tr>
-            <td>{{ rodada.numero }}</td>
-            <td>{{ rodada.nomeLocal }}</td>
-            <td>{{ rodada.distanciaM !== null ? rodada.distanciaM + ' m' : '—' }}</td>
-            <td>{{ rodada.dicasUsadas }}</td>
-            <td>{{ rodada.pontos }}</td>
-          </tr>
+<div class="resultado-page">
+  <app-navbar-component />
+  <main class="resultado-main">
+    <section class="resultado-card">
+      @if (erro()) {
+        <p class="resultado-message" role="alert">{{ erro() }}</p>
+        @if (veioDoRanking) {
+          <a routerLink="/ranking">Voltar</a>
+        } @else {
+          <button type="button" (click)="carregar()">Tentar de novo</button>
+          <a routerLink="/jogar">Iniciar uma nova partida</a>
         }
-      </tbody>
-    </table>
+      } @else if (resumo(); as r) {
+        <h1>Fim de jogo!</h1>
 
-    @if (veioDoRanking || r.jogadorId !== auth.user()?.id) {
-      <div class="acoes">
-        <a routerLink="/ranking">Voltar</a>
-      </div>
-    } @else {
-      <div class="acoes">
-        <button type="button" (click)="jogarNovamente()" [disabled]="iniciando()">
-          {{ iniciando() ? 'Iniciando...' : 'Jogar novamente' }}
-        </button>
-        <a routerLink="/ranking">Ver ranking</a>
-      </div>
-    }
-  } @else {
-    <p>Carregando...</p>
-  }
-</main>
+        <p class="resultado-player">Jogador: <strong>{{ r.jogadorNome }}</strong></p>
+        <p class="total">Pontuação final: <strong>{{ r.pontuacaoTotal }}</strong></p>
+        @if (r.posicaoRanking !== null) {
+          <p class="resultado-position">Posição no ranking: <strong>{{ r.posicaoRanking }}</strong></p>
+        }
+
+        <div class="resultado-table-wrapper">
+          <table>
+            <caption>Resultado por rodada</caption>
+            <thead>
+              <tr>
+                <th scope="col">Rodada</th>
+                <th scope="col">Local</th>
+                <th scope="col">Distância</th>
+                <th scope="col">Dicas</th>
+                <th scope="col">Pontos</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (rodada of r.rodadas; track rodada.numero) {
+                <tr>
+                  <td>{{ rodada.numero }}</td>
+                  <td>{{ rodada.nomeLocal }}</td>
+                  <td>{{ rodada.distanciaM !== null ? rodada.distanciaM + ' m' : '—' }}</td>
+                  <td>{{ rodada.dicasUsadas }}</td>
+                  <td>{{ rodada.pontos }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        @if (veioDoRanking || r.jogadorId !== auth.user()?.id) {
+          <div class="acoes">
+            <a routerLink="/ranking">Voltar</a>
+          </div>
+        } @else {
+          <div class="acoes">
+            <button type="button" (click)="jogarNovamente()" [disabled]="iniciando()">
+              {{ iniciando() ? 'Iniciando...' : 'Jogar novamente' }}
+            </button>
+            <a routerLink="/ranking">Ver ranking</a>
+          </div>
+        }
+      } @else {
+        <p class="resultado-message" aria-live="polite">Carregando...</p>
+      }
+    </section>
+  </main>
+</div>

@@ -1,20 +1,31 @@
-<app-navbar-component />
-<main>
-  <h1>Jogar</h1>
+<div class="jogar-page">
+  <app-navbar-component />
+  <main class="jogar-main">
+    <section class="jogar-card" aria-labelledby="jogar-title">
+      <div class="div-central">
+        <h1 id="jogar-title">Vamos lá</h1>
 
-  <p>Descubra onde, no campus, a foto foi tirada.</p>
-  <ul>
-    <li>Em cada rodada você vê uma foto borrada de um local do campus e tem tempo limitado para responder.</li>
-    <li>Marque o local na planta: quanto mais perto, mais pontos.</li>
-    <li>Você pode pedir dicas, que revelam um pedaço da foto, mas cada dica diminui os pontos.</li>
-    <li>No fim, a melhor pontuação de cada jogador entra no ranking.</li>
-  </ul>
+        <p class="jogar-intro">Descubra onde, no campus, a foto foi tirada.</p>
+        <ul>
+          <li>Em cada rodada você vê uma foto borrada de um local do campus e tem tempo limitado para responder.</li>
+          <li>Marque o local na planta: quanto mais perto, mais pontos.</li>
+          <li>Você pode pedir dicas, que revelam um pedaço da foto, mas cada dica diminui os pontos.</li>
+          <li>No fim, a melhor pontuação de cada jogador entra no ranking.</li>
+        </ul>
+      </div>
 
-  <button type="button" (click)="comecar()" [disabled]="carregando()">
-    {{ carregando() ? 'Iniciando...' : 'Começar' }}
-  </button>
+      <button
+        class="jogar-button"
+        type="button"
+        (click)="comecar()"
+        [disabled]="carregando()"
+      >
+        {{ carregando() ? 'Iniciando...' : 'Começar' }}
+      </button>
 
-  @if (erro()) {
-    <small role="alert">{{ erro() }}</small>
-  }
-</main>
+      @if (erro()) {
+        <small class="jogar-error" role="alert">{{ erro() }}</small>
+      }
+    </section>
+  </main>
+</div>

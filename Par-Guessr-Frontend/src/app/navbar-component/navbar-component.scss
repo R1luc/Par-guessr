@@ -1,20 +1,121 @@
 nav {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.25rem;
-  border-bottom: 1px solid #ddd;
+  background-color: rgb(238 232 255 / 0%);
+  border-bottom-color: rgb(217 206 242 / 0%);
 }
 
-nav a {
+.links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.links a {
+  padding: 0.45rem 0.75rem;
+  color: #59477a;
+  text-decoration: none;
+  border-radius: 0.5rem;
   margin: 0;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
 
-nav a.active {
+:host-context(.home-page) .links a {
+  color: #ffff;
+}
+
+:host-context(.jogar-page) .links a,
+:host-context(.ranking-page) .links a,
+:host-context(.historico-page) .links a,
+:host-context(.perfil-page) .links a,
+:host-context(.resultado-page) .links a,
+:host-context(.partida-page) .links a {
+  color: #fff;
+}
+
+.links a.active {
+  color: #4b2f83;
+  background-color: #926fe9;
   font-weight: 700;
 }
 
+:host-context(.home-page) .links a.active {
+  background-color: #704caf;
+}
+
+:host-context(.jogar-page) .links a.active,
+:host-context(.ranking-page) .links a.active,
+:host-context(.historico-page) .links a.active,
+:host-context(.perfil-page) .links a.active,
+:host-context(.resultado-page) .links a.active,
+:host-context(.partida-page) .links a.active {
+  color: #fff;
+  background-color: #704caf;
+}
+
+.links a:hover {
+  color: #4b2f83;
+  background-color: #e3d9fa;
+}
+
+:host-context(.home-page) .links a:hover {
+  background-color: #704caf;
+}
+
+:host-context(.jogar-page) .links a:hover,
+:host-context(.ranking-page) .links a:hover,
+:host-context(.historico-page) .links a:hover,
+:host-context(.perfil-page) .links a:hover,
+:host-context(.resultado-page) .links a:hover,
+:host-context(.partida-page) .links a:hover {
+  color: #fff;
+  background-color: #593892;
+}
+
+.links a:focus-visible,
+nav button:focus-visible {
+  outline: 3px solid #9b7ce0;
+  outline-offset: 2px;
+}
+
+.titulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+:host-context(.home-page) .titulo {
+  display: none;
+}
+
+.titulo img {
+  display: block;
+  width: clamp(60%, 20%, 80%);
+  max-height: 3.5rem;
+  object-fit: contain;
+}
+
 nav button {
+  grid-column: 3;
+  grid-row: 1;
   min-height: auto;
-  margin: 0 0 0 auto;
+  justify-self: end;
+  padding: 0.5rem 1rem;
+  color: #fff;
+  background-color: #704caf;
+  border: 0;
+  border-radius: 0.5rem;
+  margin: 0;
+  transition: background-color 150ms ease;
+}
+
+nav button:hover {
+  background-color: #593892;
 }

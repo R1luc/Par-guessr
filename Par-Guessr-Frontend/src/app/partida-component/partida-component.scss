@@ -1,6 +1,26 @@
-// Tela da rodada mais larga que o padrão (480px), para o mapa ter espaço.
-main {
+.partida-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: #f3f2f5;
+  background:
+    radial-gradient(ellipse at top, rgb(76 72 88 / 55%), transparent 58%),
+    linear-gradient(145deg, rgb(41 40 47 / 76%), rgb(29 28 34 / 82%));
+}
+
+.partida-main {
+  flex: 1;
+  width: 100%;
   max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.partida-main > h1 {
+  margin-bottom: 1.5rem;
+  color: #fff;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.1;
 }
 
 .rodada {
@@ -9,13 +29,103 @@ main {
   align-items: start;
 }
 
-// Tablet/desktop: foto e dicas à esquerda, mapa grande à direita.
-@media (min-width: 900px) {
-  .rodada {
-    grid-template-columns: minmax(280px, 380px) 1fr;
-  }
+.rodada-painel,
+.resultado,
+.partida-feedback {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: rgb(49 47 57 / 88%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 20%);
+}
+
+.controles-painel {
+  display: grid;
+  gap: 1rem;
+}
+
+.controles-painel app-cronometro-component,
+.controles-painel app-imagem-local-component,
+.controles-painel app-dicas-component,
+.mapa-painel app-mapa-palpite-component {
+  display: block;
+}
+
+.mapa-painel h2 {
+  margin-bottom: 1rem;
+  color: #f3f2f5;
+  font-size: 1.25rem;
+}
+
+.partida-action,
+.partida-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.7rem 1.25rem;
+  color: #f8f6ff;
+  background: #5e536f;
+  border: 1px solid rgb(229 214 255 / 24%);
+  border-radius: 0.65rem;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.partida-action:hover:not(:disabled),
+.partida-link:hover {
+  background: #76678d;
+  transform: translateY(-2px);
+}
+
+.partida-action:focus-visible,
+.partida-link:focus-visible {
+  outline: 3px solid #d4bdff;
+  outline-offset: 3px;
+}
+
+.partida-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.partida-feedback {
+  max-width: 46rem;
+  margin: 0 auto;
+  color: #f3f2f5;
+}
+
+.partida-feedback p {
+  margin-bottom: 1rem;
+}
+
+.tempo-esgotado {
+  margin: 0;
+  color: #ffc2c8;
 }
 
 .resultado {
-  max-width: 480px;
+  max-width: none;
+}
+
+@media (min-width: 900px) {
+  .rodada {
+    grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .partida-main {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .rodada-painel,
+  .resultado {
+    padding: 1rem;
+  }
 }

@@ -1,0 +1,42 @@
+:host {
+  display: block;
+  color: #f3f2f5;
+}
+
+section {
+  padding: 0.9rem 1rem;
+  background: rgb(255 255 255 / 5%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 0.75rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+  color: #d7d4dd;
+}
+
+button {
+  min-height: 2.5rem;
+  margin: 0;
+  padding: 0.55rem 1rem;
+  color: #25232b;
+  background: #d9d3e4;
+  border: 0;
+  border-radius: 0.55rem;
+  font-weight: 700;
+  transition: background-color 150ms ease;
+}
+
+button:hover:not(:disabled) {
+  background: #fff;
+}
+
+button:focus-visible {
+  outline: 3px solid #d4bdff;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}

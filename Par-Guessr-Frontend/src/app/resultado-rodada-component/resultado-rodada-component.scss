@@ -5,3 +5,39 @@
   margin-bottom: 1rem;
   border-radius: 8px;
 }
+
+section {
+  color: #f3f2f5;
+}
+
+h2 {
+  color: #fff;
+}
+
+p {
+  color: #d7d4dd;
+}
+
+button {
+  min-height: 2.75rem;
+  margin: 0.75rem 0 0;
+  padding: 0.7rem 1.25rem;
+  color: #25232b;
+  background: #d9d3e4;
+  border: 0;
+  border-radius: 0.65rem;
+  font-weight: 700;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+button:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+button:focus-visible {
+  outline: 3px solid #d4bdff;
+  outline-offset: 3px;
+}

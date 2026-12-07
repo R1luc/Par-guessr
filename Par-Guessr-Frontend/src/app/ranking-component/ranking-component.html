@@ -1,68 +1,76 @@
-<app-navbar-component />
-<main>
-  <h1>Ranking</h1>
+<div class="ranking-page">
+  <app-navbar-component />
+  <main class="ranking-main">
+    <section class="ranking-card">
 
-  <form (submit)="buscar($event)">
-    <label for="busca-jogador">Pesquisar jogador</label>
-    <input
-      #campoBusca
-      id="busca-jogador"
-      type="search"
-      [value]="busca()"
-      (input)="busca.set(campoBusca.value)"
-    />
-    <button type="submit">Buscar</button>
-    @if (busca()) {
-      <button type="button" (click)="limparBusca(campoBusca)">Limpar</button>
-    }
-  </form>
+      <form class="ranking-search" (submit)="buscar($event)">
+        <label for="busca-jogador">Pesquisar jogador</label>
+        <input
+          #campoBusca
+          id="busca-jogador"
+          type="search"
+          [value]="busca()"
+          (input)="busca.set(campoBusca.value)"
+          Placeholder="Digite o nome do jogador"
+        />
+        <button type="submit">Buscar</button>
+        @if (busca()) {
+          <button type="button" class="ranking-search__clear" (click)="limparBusca(campoBusca)">
+            Limpar
+          </button>
+        }
+      </form>
 
-  @if (erro()) {
-    <p role="alert">{{ erro() }}</p>
-    <button type="button" (click)="carregar()">Tentar de novo</button>
-  } @else if (itens(); as lista) {
-    @if (lista.length === 0) {
-      @if (busca().trim()) {
-        <p>Nenhum jogador encontrado com esse nome.</p>
-      } @else {
-        <p>Ninguém pontuou ainda. Seja o primeiro!</p>
-      }
-    } @else {
-      <table>
-        <caption>Melhor pontuação de cada jogador</caption>
-        <thead>
-          <tr>
-            <th scope="col">#</th>
-            <th scope="col">Jogador</th>
-            <th scope="col">Pontuação</th>
-            <th scope="col">Resumo</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (item of lista; track item.usuarioId) {
-            <tr [class.eu]="item.usuarioId === auth.user()?.id">
-              <td>{{ item.posicao }}</td>
-              <td>
-                {{ item.nome }}
-                @if (item.usuarioId === auth.user()?.id) {
-                  <strong>(você)</strong>
-                }
-              </td>
-              <td>{{ item.melhorPontuacao }}</td>
-              <td>
-                <a
-                  [routerLink]="['/partida', item.melhorPartidaId, 'resumo']"
-                  [queryParams]="{ origem: 'ranking' }"
-                >
-                  Ver resumo
-                </a>
-              </td>
-            </tr>
+      @if (erro()) {
+        <p class="ranking-message" role="alert">{{ erro() }}</p>
+        <button class="ranking-retry" type="button" (click)="carregar()">Tentar de novo</button>
+      } @else if (itens(); as lista) {
+        @if (lista.length === 0) {
+          @if (busca().trim()) {
+            <p class="ranking-message">Nenhum jogador encontrado com esse nome.</p>
+          } @else {
+            <p class="ranking-message">Ninguém pontuou ainda. Seja o primeiro!</p>
           }
-        </tbody>
-      </table>
-    }
-  } @else {
-    <p>Carregando...</p>
-  }
-</main>
+        } @else {
+          <div class="ranking-table-wrapper">
+            <table>
+              <caption>Melhor pontuação de cada jogador</caption>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Jogador</th>
+                  <th scope="col">Pontuação</th>
+                  <th scope="col">Resumo</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of lista; track item.usuarioId) {
+                  <tr [class.eu]="item.usuarioId === auth.user()?.id">
+                    <td>{{ item.posicao }}</td>
+                    <td>
+                      {{ item.nome }}
+                      @if (item.usuarioId === auth.user()?.id) {
+                        <strong>(você)</strong>
+                      }
+                    </td>
+                    <td>{{ item.melhorPontuacao }}</td>
+                    <td>
+                      <a
+                        [routerLink]="['/partida', item.melhorPartidaId, 'resumo']"
+                        [queryParams]="{ origem: 'ranking' }"
+                      >
+                        Ver resumo
+                      </a>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      } @else {
+        <p class="ranking-message" aria-live="polite">Carregando...</p>
+      }
+    </section>
+  </main>
+</div>

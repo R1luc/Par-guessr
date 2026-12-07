@@ -1,0 +1,102 @@
+.jogar-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: #fff;
+}
+
+.jogar-main {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(2rem, 6vw, 5rem) 1.25rem;
+}
+
+.jogar-card {
+  width: min(100%, 52rem);
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  background: rgba(30, 24, 39, 0.72);
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(5px);
+}
+
+.div-central h1 {
+  margin-bottom: 0.75rem;
+  color: #fff;
+  font-size: clamp(2.5rem, 2vw, 4rem);
+  line-height: 1.05;
+}
+
+.jogar-intro {
+  margin-bottom: 2rem;
+  color: #ffffff;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.div-central ul {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.div-central li {
+  padding-left: 0.35rem;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+.div-central li::marker {
+  color: #b387ff;
+}
+
+.jogar-button {
+  min-height: 3.25rem;
+  margin-top: 2rem;
+  padding: 0.8rem 2rem;
+  color: #392650;
+  background: #e5d6ff;
+  border: 0;
+  border-radius: 0.7rem;
+  font-weight: 700;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.jogar-button:hover:not(:disabled) {
+  background: #d4bdff;
+  box-shadow: 0 0.75rem 1.5rem rgb(12 5 24 / 30%);
+  transform: translateY(-2px);
+}
+
+.jogar-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.jogar-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.jogar-error {
+  display: block;
+  margin-top: 1rem;
+  color: #ffd9df;
+}
+
+@media (max-width: 600px) {
+  .jogar-card {
+    padding: 1.5rem;
+  }
+
+  .jogar-button {
+    width: 100%;
+  }
+}

@@ -1,8 +1,42 @@
+.perfil-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: #f8f5ff;
+}
+
+.perfil-main {
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(2rem, 6vw, 5rem) 1.25rem;
+}
+
+.perfil-card {
+  width: min(100%, 64rem);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2rem);
+  background: rgb(35 20 57 / 72%);
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(5px);
+}
+
+.perfil-card h1 {
+  margin-bottom: 1.5rem;
+  color: #fff;
+  font-size: clamp(2.5rem, 2vw, 2rem);
+  line-height: 1.05;
+}
+
 .profile-photo {
   display: block;
-  width: 96px;
-  height: 96px;
+  width: 6rem;
+  height: 6rem;
+  border: 3px solid #d4bdff;
   border-radius: 50%;
+  object-fit: cover;
 }
 
 .photo-picker {
@@ -10,12 +44,14 @@
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  margin: 0 0 1.5rem;
+  color: #eadfff;
   cursor: pointer;
 }
 
 .photo-picker span {
   margin: 0;
+  font-weight: 600;
 }
 
 .visually-hidden {
@@ -29,28 +65,114 @@
 .profile-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / 18%);
+}
+
+.profile-row > strong {
+  min-width: 2rem;
+  color: #eadfff;
+}
+
+.profile-row > span,
+.profile-detail {
+  color: #fff;
+}
+
+.profile-detail {
+  margin: 0;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / 18%);
+}
+
+.profile-detail strong {
+  margin-right: 0.35rem;
+  color: #eadfff;
 }
 
 .profile-row button,
-.inline-form button {
-  min-height: auto;
+.inline-form button,
+.password-form button {
+  min-height: 2.5rem;
   margin: 0;
-  padding: 0.25rem 0.5rem;
+  padding: 0.5rem 0.9rem;
+  color: #392650;
+  background: #e5d6ff;
+  border: 0;
+  border-radius: 0.55rem;
+  font-weight: 700;
+  transition: background-color 150ms ease;
+}
+
+.profile-row button:hover,
+.inline-form button:hover,
+.password-form button:hover {
+  background: #d4bdff;
+}
+
+.profile-row button:focus-visible,
+.inline-form button:focus-visible,
+.password-form button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 
 .inline-form {
   display: flex;
+  flex: 1;
   flex-direction: row;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
+.perfil-card input:not([type='file']) {
+  min-width: 0;
+  color: #302744;
+  background: #fff;
+  border: 1px solid #d5c6e8;
+  border-radius: 0.55rem;
+}
+
+.inline-form input {
+  flex: 1;
+}
+
+.password-form {
+  max-width: 32rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: rgb(255 255 255 / 7%);
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 0.75rem;
+}
+
+.password-form label {
+  margin-top: 0.5rem;
+  color: #eadfff;
+}
+
+.password-form input {
+  width: 100%;
+}
+
+.password-form button {
+  margin-top: 0.75rem;
+}
+
+.success,
+.error {
+  margin: 1rem 0 0;
+  font-weight: 600;
+}
+
 .success {
-  color: #067647;
+  color: #c3f4d0;
 }
 
 .error {
-  color: #b42318;
+  color: #ffd9df;
 }

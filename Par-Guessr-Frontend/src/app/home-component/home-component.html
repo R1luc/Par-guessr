@@ -1,5 +1,61 @@
-<app-navbar-component />
-<main>
-  <h1>Bem-vindo ao Par-Guessr!</h1>
-  <p>Você está na home.</p>
-</main>
+<div class="home-page">
+  <video class="home-page__video" autoplay [muted]="true" loop playsinline aria-hidden="true">
+    <source src="/fundo-home.mp4" type="video/mp4">
+  </video>
+  <div class="home-page__overlay" aria-hidden="true"></div>
+
+  <app-navbar-component />
+  <main class="home-hero">
+    <div class="home-layout">
+      <section class="home-intro" aria-labelledby="home-title">
+        <img src="/parguessr_titulo.png" alt="titulo Par-Guessr" />
+        <h1 id="home-title">Você conhece cada canto do campus?</h1>
+        <p>
+          Observe as imagens, descubra onde foram tiradas e teste o quanto você
+          conhece o campus.
+        </p>
+        <a class="home-play-button" routerLink="/jogar">Começar a jogar</a>
+      </section>
+
+      <section class="home-ranking" aria-labelledby="ranking-title">
+        <h2 id="ranking-title">Ranking dos jogadores</h2>
+        <p class="ranking-caption">Quem conseguiu a melhor pontuação?</p>
+
+        @if (erroRanking()) {
+          <p class="ranking-message" role="alert">{{ erroRanking() }}</p>
+          <button type="button" class="ranking-retry" (click)="carregarRanking()">
+            Tentar novamente
+          </button>
+        } @else if (itensRanking(); as lista) {
+          @if (lista.length === 0) {
+            <p class="ranking-message">Ainda não há pontuações. Seja o primeiro!</p>
+          } @else {
+            <div class="ranking-table-wrapper">
+              <table>
+                <caption>Melhores pontuações dos jogadores</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Jogador</th>
+                    <th scope="col">Pontuação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (item of lista; track item.usuarioId) {
+                    <tr>
+                      <td>{{ item.posicao }}</td>
+                      <th scope="row">{{ item.nome }}</th>
+                      <td>{{ item.melhorPontuacao }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        } @else {
+          <p class="ranking-message" aria-live="polite">Carregando ranking...</p>
+        }
+      </section>
+    </div>
+  </main>
+</div>

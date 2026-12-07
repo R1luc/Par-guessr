@@ -1,59 +1,70 @@
-<app-navbar-component />
-<main>
-  @if (erro()) {
-    <p role="alert">{{ erro() }}</p>
-    @if (naoEncontrada()) {
-      <a routerLink="/jogar">Iniciar uma nova partida</a>
+<div class="partida-page">
+  <app-navbar-component />
+  <main class="partida-main">
+    @if (erro()) {
+      <section class="partida-feedback">
+        <p role="alert">{{ erro() }}</p>
+        @if (naoEncontrada()) {
+          <a class="partida-link" routerLink="/jogar">Iniciar uma nova partida</a>
+        } @else {
+          <button class="partida-action" type="button" (click)="carregarRodada()">Tentar de novo</button>
+        }
+      </section>
+    } @else if (rodada(); as r) {
+      <h1>Rodada {{ r.numero }} de {{ r.totalRodadas }}</h1>
+
+      @if (resultado(); as res) {
+        <div class="rodada rodada--resultado">
+          <div class="resultado">
+            <app-resultado-rodada-component [resultado]="res" (proxima)="proxima()" />
+          </div>
+          <div class="rodada-painel mapa-painel">
+            <app-mapa-palpite-component
+              [desabilitado]="true"
+              [palpiteFinal]="res.palpite"
+              [resposta]="res.resposta"
+            />
+          </div>
+        </div>
+      } @else {
+        <div class="rodada">
+          <div class="rodada-painel controles-painel">
+            <app-cronometro-component
+              [chave]="r.rodadaId"
+              [segundos]="r.tempoRestanteSeg"
+              (esgotado)="tempoEsgotado()"
+            />
+            @if (tempoAcabou()) {
+              <p class="tempo-esgotado" role="alert">Tempo esgotado! Encerrando a rodada...</p>
+            }
+
+            <app-imagem-local-component [imagemUrl]="r.imagemUrl" />
+
+            <app-dicas-component
+              [dicasUsadas]="r.dicasUsadas"
+              [maxDicas]="r.maxDicas"
+              [desabilitado]="ocupado()"
+              (pedir)="pedirDica()"
+            />
+
+            <button
+              class="partida-action"
+              type="button"
+              (click)="enviarPalpite()"
+              [disabled]="!palpite() || ocupado()"
+            >
+              Enviar palpite
+            </button>
+          </div>
+
+          <div class="rodada-painel mapa-painel">
+            <h2>Onde fica?</h2>
+            <app-mapa-palpite-component [desabilitado]="ocupado()" (escolher)="palpite.set($event)" />
+          </div>
+        </div>
+      }
     } @else {
-      <button type="button" (click)="carregarRodada()">Tentar de novo</button>
+      <p class="partida-feedback" aria-live="polite">Carregando...</p>
     }
-  } @else if (rodada(); as r) {
-    <h1>Rodada {{ r.numero }} de {{ r.totalRodadas }}</h1>
-
-    @if (resultado(); as res) {
-      <div class="rodada">
-        <div class="resultado">
-          <app-resultado-rodada-component [resultado]="res" (proxima)="proxima()" />
-        </div>
-        <app-mapa-palpite-component
-          [desabilitado]="true"
-          [palpiteFinal]="res.palpite"
-          [resposta]="res.resposta"
-        />
-      </div>
-    } @else {
-      <div class="rodada">
-        <div>
-          <app-cronometro-component
-            [chave]="r.rodadaId"
-            [segundos]="r.tempoRestanteSeg"
-            (esgotado)="tempoEsgotado()"
-          />
-          @if (tempoAcabou()) {
-            <p role="alert">Tempo esgotado! Encerrando a rodada...</p>
-          }
-
-          <app-imagem-local-component [imagemUrl]="r.imagemUrl" />
-
-          <app-dicas-component
-            [dicasUsadas]="r.dicasUsadas"
-            [maxDicas]="r.maxDicas"
-            [desabilitado]="ocupado()"
-            (pedir)="pedirDica()"
-          />
-
-          <button type="button" (click)="enviarPalpite()" [disabled]="!palpite() || ocupado()">
-            Enviar palpite
-          </button>
-        </div>
-
-        <div>
-          <h2>Onde fica?</h2>
-          <app-mapa-palpite-component [desabilitado]="ocupado()" (escolher)="palpite.set($event)" />
-        </div>
-      </div>
-    }
-  } @else {
-    <p>Carregando...</p>
-  }
-</main>
+  </main>
+</div>

@@ -1,1 +1,10 @@
+@if (mostrarVideoFundo()) {
+  <div class="app-background" aria-hidden="true">
+    <video class="app-background__video" autoplay [muted]="true" loop playsinline>
+      <source src="/fundo-page.mp4" type="video/mp4">
+    </video>
+    <div class="app-background__overlay"></div>
+  </div>
+}
+
 <router-outlet></router-outlet>

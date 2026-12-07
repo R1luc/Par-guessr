@@ -1,36 +1,42 @@
-<app-navbar-component />
-<main>
-  <h1>Histórico</h1>
+<div class="historico-page">
+  <app-navbar-component />
+  <main class="historico-main">
+    <section class="historico-card">
+      <h1>Histórico</h1>
 
-  @if (erro()) {
-    <p role="alert">{{ erro() }}</p>
-    <button type="button" (click)="carregar()">Tentar de novo</button>
-  } @else if (itens(); as lista) {
-    @if (lista.length === 0) {
-      <p>Você ainda não terminou nenhuma partida.</p>
-      <a routerLink="/jogar">Jogar agora</a>
-    } @else {
-      <table>
-        <caption>Suas partidas finalizadas</caption>
-        <thead>
-          <tr>
-            <th scope="col">Data</th>
-            <th scope="col">Pontuação</th>
-            <th scope="col"><span class="sr-only">Detalhes</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (item of lista; track item.partidaId) {
-            <tr>
-              <td>{{ item.iniciadaEm | date: 'dd/MM/yyyy HH:mm' }}</td>
-              <td>{{ item.pontuacaoTotal }}</td>
-              <td><a [routerLink]="['/partida', item.partidaId, 'resumo']">Detalhes</a></td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    }
-  } @else {
-    <p>Carregando...</p>
-  }
-</main>
+      @if (erro()) {
+        <p class="historico-message" role="alert">{{ erro() }}</p>
+        <button class="historico-retry" type="button" (click)="carregar()">Tentar de novo</button>
+      } @else if (itens(); as lista) {
+        @if (lista.length === 0) {
+          <p class="historico-message">Você ainda não terminou nenhuma partida.</p>
+          <a class="historico-play" routerLink="/jogar">Jogar agora</a>
+        } @else {
+          <div class="historico-table-wrapper">
+            <table>
+              <caption>Suas partidas finalizadas</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Data</th>
+                  <th scope="col">Pontuação</th>
+                  <th scope="col"><span class="sr-only">Detalhes</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of lista; track item.partidaId) {
+                  <tr>
+                    <td>{{ item.iniciadaEm | date: 'dd/MM/yyyy HH:mm' }}</td>
+                    <td>{{ item.pontuacaoTotal }}</td>
+                    <td><a [routerLink]="['/partida', item.partidaId, 'resumo']">Detalhes</a></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      } @else {
+        <p class="historico-message" aria-live="polite">Carregando...</p>
+      }
+    </section>
+  </main>
+</div>

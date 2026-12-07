@@ -1,0 +1,36 @@
+:host {
+  position: relative;
+  display: block;
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+.app-background,
+.app-background__video,
+.app-background__overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.app-background {
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #e7def2;
+}
+
+.app-background__video {
+  object-fit: cover;
+}
+
+.app-background__overlay {
+  background-color: rgba(25, 9, 83, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-background__video {
+    display: none;
+  }
+}
