@@ -27,7 +27,7 @@
 .div-central h1 {
   margin-bottom: 0.75rem;
   color: #fff;
-  font-size: clamp(2.5rem, 2vw, 4rem);
+  font-size: clamp(1.75rem, 6vw, 3rem);
   line-height: 1.05;
 }
 
@@ -92,8 +92,12 @@
 }
 
 @media (max-width: 600px) {
+  .jogar-main {
+    padding: 1.5rem 1rem;
+  }
+
   .jogar-card {
-    padding: 1.5rem;
+    padding: 1.25rem;
   }
 
   .jogar-button {

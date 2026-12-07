@@ -50,6 +50,10 @@
   margin: 0 auto;
 }
 
+.home-layout > * {
+  min-width: 0;
+}
+
 .home-intro {
   max-width: 38rem;
 }
@@ -208,6 +212,33 @@
 
   .home-ranking {
     padding: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-hero {
+    padding: 2rem 1rem;
+  }
+
+  .home-layout {
+    gap: 1.75rem;
+  }
+
+  .home-intro h1 {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+  }
+
+  .home-intro > p:not(.home-eyebrow) {
+    font-size: 1rem;
+  }
+
+  .home-play-button {
+    display: block;
+    text-align: center;
+  }
+
+  .home-ranking {
+    padding: 1rem;
   }
 }
 

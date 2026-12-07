@@ -27,11 +27,13 @@
   display: grid;
   gap: 1.5rem;
   align-items: start;
+  min-width: 0;
 }
 
 .rodada-painel,
 .resultado,
 .partida-feedback {
+  min-width: 0;
   padding: clamp(1rem, 2vw, 1.5rem);
   background: rgb(49 47 57 / 88%);
   border: 1px solid rgb(255 255 255 / 10%);
@@ -124,8 +126,16 @@
     padding: 1.25rem 0.75rem;
   }
 
+  .partida-main > h1 {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+
   .rodada-painel,
   .resultado {
     padding: 1rem;
+  }
+
+  .mapa-painel h2 {
+    font-size: 1.1rem;
   }
 }

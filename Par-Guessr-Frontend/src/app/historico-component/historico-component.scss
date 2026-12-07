@@ -26,12 +26,14 @@
 .historico-card h1 {
   margin-bottom: 1.5rem;
   color: #fff;
-  font-size: clamp(2.5rem, 2vw, 2rem);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
   line-height: 1.05;
 }
 
 .historico-table-wrapper {
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid rgb(255 255 255 / 18%);
   border-radius: 0.75rem;
 }
@@ -128,4 +130,15 @@
   height: 1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
+}
+
+@media (max-width: 600px) {
+  .historico-main {
+    padding: 1.5rem 0.75rem;
+  }
+
+  .historico-card {
+    padding: 1rem;
+    border-radius: 0.9rem;
+  }
 }

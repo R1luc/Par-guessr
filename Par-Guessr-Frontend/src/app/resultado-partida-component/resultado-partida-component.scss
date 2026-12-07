@@ -49,6 +49,8 @@
 .resultado-table-wrapper {
   margin: 1.5rem 0;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid rgb(255 255 255 / 18%);
   border-radius: 0.75rem;
 }
@@ -144,6 +146,19 @@
 }
 
 @media (max-width: 600px) {
+  .resultado-main {
+    padding: 1.5rem 0.75rem;
+  }
+
+  .resultado-card {
+    padding: 1rem;
+    border-radius: 0.9rem;
+  }
+
+  .resultado-card h1 {
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
+  }
+
   .acoes {
     align-items: stretch;
     flex-direction: column;

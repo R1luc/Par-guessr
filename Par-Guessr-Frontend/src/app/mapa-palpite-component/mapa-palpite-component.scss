@@ -10,6 +10,7 @@
 .mapa {
   width: 100%;
   height: clamp(420px, 78vh, 900px);
+  min-width: 0;
   border: 1px solid #d6d1c4;
   border-radius: 8px;
   background: #f6f3ec;
@@ -51,4 +52,16 @@
   margin: 0.5rem 0 0;
   color: #e8c1ff;
   font-size: 0.875rem;
+}
+
+@media (max-width: 600px) {
+  .mapa {
+    height: clamp(300px, 55vh, 520px);
+    height: clamp(300px, 55dvh, 520px);
+  }
+
+  .ampliar {
+    min-height: 2.5rem;
+    padding: 0.5rem 0.75rem;
+  }
 }
